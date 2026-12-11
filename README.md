@@ -40,6 +40,23 @@ npx wrangler login
 npx wrangler deploy
 ```
 
+### 方式三：Git 集成 / 平台自动部署
+
+把仓库连到支持 wrangler 的平台（Cloudflare Workers Builds 或别的 CI），表单这样填：
+
+| 字段 | 值 |
+| --- | --- |
+| 构建命令 | `npm install` |
+| 部署命令 | `npx wrangler deploy` |
+| 预览命令 | 留空（`wrangler preview` 从 v3 起已移除） |
+
+不是 Cloudflare 官方构建时，还要补两个环境变量，否则 `wrangler deploy` 无法认证：
+
+- `CLOUDFLARE_API_TOKEN`：权限给 Workers Scripts:Edit；要顺带绑自有域名，再加该 Zone 的 DNS 与 Workers Routes 编辑权限。
+- `CLOUDFLARE_ACCOUNT_ID`：控制台首页右侧能复制。
+
+首次部署请保持 `wrangler.toml` 里的 `routes` 为注释状态，先拿到 `*.workers.dev` 地址。
+
 ### 绑定自定义域名
 
 域名必须已托管在同一个 Cloudflare 账号。改 `wrangler.toml` 里的 `routes`：
