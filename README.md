@@ -46,14 +46,21 @@ npx wrangler deploy
 
 | 字段 | 值 |
 | --- | --- |
-| 构建命令 | `npm install` |
+| 构建命令 | `npm ci`（没有锁文件时用 `npm install`） |
 | 部署命令 | `npx wrangler deploy` |
-| 预览命令 | 留空（`wrangler preview` 从 v3 起已移除） |
+| 预览命令 | 留空，并关掉「启用预览构建」；要预览就填 `npx wrangler versions upload` |
+
+`wrangler preview` 从 v3 起已移除，沿用官网默认值会让预览构建直接失败。
+
+Cloudflare 自家的 Workers Builds 会代为创建令牌：勾选「将自动创建新令牌」，
+令牌名称随便填，不必自己生成。
 
 不是 Cloudflare 官方构建时，还要补两个环境变量，否则 `wrangler deploy` 无法认证：
 
 - `CLOUDFLARE_API_TOKEN`：权限给 Workers Scripts:Edit；要顺带绑自有域名，再加该 Zone 的 DNS 与 Workers Routes 编辑权限。
 - `CLOUDFLARE_ACCOUNT_ID`：控制台首页右侧能复制。
+
+wrangler 4 要求 Node 20 以上，构建环境版本偏低时加一个变量 `NODE_VERSION=20` 兜底。
 
 首次部署请保持 `wrangler.toml` 里的 `routes` 为注释状态，先拿到 `*.workers.dev` 地址。
 
