@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "preview": "wrangler versions upload",
+    "preview": "wrangler preview",
     "tail": "wrangler tail"
   },
   "devDependencies": {

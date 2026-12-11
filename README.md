@@ -48,21 +48,19 @@ npx wrangler deploy
 | --- | --- |
 | 构建命令 | `npm ci`（没有锁文件时用 `npm install`） |
 | 部署命令 | `npx wrangler deploy` |
-| 预览命令 | `npm run preview`（等价 `npx wrangler versions upload`） |
+| 预览命令 | `npm run preview`（= `npx wrangler preview`，与官网默认值一致） |
 
-`wrangler preview` 从 v3 起已移除，官网表单的旧默认值会让预览构建直接失败。
-本仓库的 `preview` 脚本已改成 `wrangler versions upload`，直接填 `npm run preview` 即可；
-关掉「启用预览构建」时它不会执行，但能过掉表单的必填校验。
+`wrangler preview` 在 wrangler 4 里仍然存在，只是语义换成了「创建 Preview 部署」（open beta）：它会建一套独立的 Preview 资源和 Preview URL。如果更想要一条 Version URL，就把预览命令换成 `npx wrangler versions upload`。
 
 Cloudflare 自家的 Workers Builds 会代为创建令牌：勾选「将自动创建新令牌」，
-令牌名称随便填，不必自己生成。
+令牌名称随便填，不必自己生成；它的权限已覆盖 Workers Scripts 与 Workers Routes 编辑。
 
 不是 Cloudflare 官方构建时，还要补两个环境变量，否则 `wrangler deploy` 无法认证：
 
 - `CLOUDFLARE_API_TOKEN`：权限给 Workers Scripts:Edit；要顺带绑自有域名，再加该 Zone 的 DNS 与 Workers Routes 编辑权限。
 - `CLOUDFLARE_ACCOUNT_ID`：控制台首页右侧能复制。
 
-wrangler 4 要求 Node 20 以上，构建环境版本偏低时加一个变量 `NODE_VERSION=20` 兜底。
+仓库里有 `.node-version`（22），构建环境会据此选 Node；wrangler 4 最低要求 20。
 
 首次部署请保持 `wrangler.toml` 里的 `routes` 为注释状态，先拿到 `*.workers.dev` 地址。
 
