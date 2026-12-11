@@ -5,9 +5,13 @@
   "description": "chat-demo 的网页中转 Worker：代取网页正文与 Bing RSS，带 CORS 返回给纯前端站点",
   "license": "MIT",
   "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "preview": "wrangler versions upload",
     "tail": "wrangler tail"
   },
   "devDependencies": {

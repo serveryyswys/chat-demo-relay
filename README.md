@@ -48,9 +48,11 @@ npx wrangler deploy
 | --- | --- |
 | 构建命令 | `npm ci`（没有锁文件时用 `npm install`） |
 | 部署命令 | `npx wrangler deploy` |
-| 预览命令 | 留空，并关掉「启用预览构建」；要预览就填 `npx wrangler versions upload` |
+| 预览命令 | `npm run preview`（等价 `npx wrangler versions upload`） |
 
-`wrangler preview` 从 v3 起已移除，沿用官网默认值会让预览构建直接失败。
+`wrangler preview` 从 v3 起已移除，官网表单的旧默认值会让预览构建直接失败。
+本仓库的 `preview` 脚本已改成 `wrangler versions upload`，直接填 `npm run preview` 即可；
+关掉「启用预览构建」时它不会执行，但能过掉表单的必填校验。
 
 Cloudflare 自家的 Workers Builds 会代为创建令牌：勾选「将自动创建新令牌」，
 令牌名称随便填，不必自己生成。
