@@ -1,0 +1,14 @@
+name = "chat-demo-relay"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+# 自定义域名：域名必须已托管在同一个 Cloudflare 账号下
+# 不用自定义域名时删掉这一段，改用 https://chat-demo-relay.<子域>.workers.dev
+routes = [
+  { pattern = "apifetch.xclcs.top", custom_domain = true }
+]
+
+# 不记录请求体与个人数据；排障时改 true 看实时日志
+[observability]
+enabled = true
+head_sampling_rate = 1
